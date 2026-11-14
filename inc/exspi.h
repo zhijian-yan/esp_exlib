@@ -23,14 +23,25 @@ spi_device_handle_t exspi_add_device(spi_host_device_t host_id,
                                      transaction_cb_t post_cb);
 void exspi_remove_device(spi_device_handle_t device);
 void *exspi_dma_malloc(spi_host_device_t host_id, size_t size);
+void exspi_master_write_once(spi_device_handle_t device, const void *data,
+                             size_t length, void *user_data);
+void exspi_master_read_once(spi_device_handle_t device, void *data,
+                            size_t length, void *user_data);
 void exspi_master_write(spi_device_handle_t device, const void *data,
-                        size_t length, void *user_data);
+                        size_t length, void *user_data, int max_transfer_sz);
 void exspi_master_read(spi_device_handle_t device, void *data, size_t length,
-                       void *user_data);
+                       void *user_data, int max_transfer_sz);
+void exspi_master_polling_write_once(spi_device_handle_t device,
+                                     const void *data, size_t length,
+                                     void *user_data);
+void exspi_master_polling_read_once(spi_device_handle_t device, void *data,
+                                    size_t length, void *user_data);
 void exspi_master_polling_write(spi_device_handle_t device, const void *data,
-                                size_t length, void *user_data);
+                                size_t length, void *user_data,
+                                int max_transfer_sz);
 void exspi_master_polling_read(spi_device_handle_t device, void *data,
-                               size_t length, void *user_data);
+                               size_t length, void *user_data,
+                               int max_transfer_sz);
 void exspi_master_write_cmd(spi_device_handle_t device, const uint8_t cmd,
                             void *user_data);
 void exspi_master_polling_write_cmd(spi_device_handle_t device,
