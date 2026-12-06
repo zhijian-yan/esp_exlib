@@ -31,11 +31,6 @@ void exledc_channel_init(ledc_timer_t timer, ledc_channel_t channel,
     ESP_ERROR_CHECK(ledc_channel_config(&ledc_chan_cfg));
 }
 
-void exledc_50pwm_init(ledc_timer_t timer, ledc_channel_t channel,
-                       uint32_t freq_hz, int gpio_num) {
-    exledc_init_all(timer, channel, freq_hz, LEDC_TIMER_1_BIT, gpio_num);
-}
-
 void exledc_set_freq(ledc_timer_t timer, uint32_t freq_hz) {
     ESP_ERROR_CHECK(ledc_set_freq(LEDC_LOW_SPEED_MODE, timer, freq_hz));
 }

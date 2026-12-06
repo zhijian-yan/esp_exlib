@@ -27,8 +27,6 @@ void exledc_fade_with_time(ledc_channel_t channel, uint32_t tar_duty,
 void exledc_fade_with_step(ledc_channel_t channel, uint32_t tar_duty,
                            int step_scale, int cycle_num,
                            ledc_fade_mode_t fade_mode);
-void exledc_50pwm_init(ledc_timer_t timer, ledc_channel_t channel,
-                       uint32_t freq_hz, int gpio_num);
 
 #ifdef __cplusplus
 }
